@@ -15,7 +15,10 @@ def make_extension_zip():
             continue
         dirs[:] = [d for d in dirs if not (rel_root == "themes" and d in ("wallpapers", "themes"))]
         for name in sorted(files):
-            if name == "Cached Theme.pak" or (rel_root == "themes" and name in ("manifest.json", "theme-studio-settings.json")):
+            if name == "Cached Theme.pak" or name == "theme-studio-settings.json":
+                continue
+            # Microsoft Edge Add-ons & Chrome Web Store reject packages with >1 manifest.json
+            if name.lower() == "manifest.json" and rel_root != ".":
                 continue
             full_path = os.path.join(root, name)
             rel_path = os.path.relpath(full_path, ext_dir).replace("\\", "/")
